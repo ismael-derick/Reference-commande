@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<odoo>
+    
+    <template id="report_ref_commande_purchase_document_inherit" inherit_id="purchase.report_purchaseorder_document"><!-- Héritage du rapport PDF achat -->
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th>
+                <span>Réference commande</span>
+            </th>
+        </xpath>
+        <xpath expr="//td[@id='product']" position="before">
+            <td>
+                <span t-esc="line.ref_commande"/>
+            </td>
+        </xpath>
+    </template>
+
+    <template id="report_ref_commande_sale_document_inherit" inherit_id="sale.report_saleorder_document"><!-- Héritage du rapport PDF vente -->
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th>
+                <span>Réference commande</span>
+            </th>
+        </xpath>
+        <xpath expr="//td[@name='td_product_name']" position="before">
+            <td>
+                <span t-esc="line.ref_commande"/>
+            </td>
+        </xpath>
+    </template>
+
+    <template id="report_portal_sale_order"  inherit_id="sale.sale_order_portal_content"><!-- Héritage du portail client vente-->
+        <xpath expr="//th[@id='product_name_header']"  position="before"> 
+            <th class="text-start" name="th_ref_produit"><strong>Réference commande</strong></th>
+        </xpath>
+        <xpath expr="//td[@name='td_product_name']" position="before">
+            <td>
+                <span t-field="line.ref_commande"/>
+            </td>
+        </xpath>
+    </template>
+
+    <template id="report_ref_commande_invoice_document_inherit" inherit_id="account.report_invoice_document"><!-- Héritage du rapport PDF facture client -->
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th>
+                <span>Réference commande</span>
+            </th>
+        </xpath>
+        <xpath expr="//td[@name='account_invoice_line_name']" position="before">
+            <td>
+                <span t-esc="line.ref_commande"/>
+            </td>
+
+        </xpath>
+    </template>
+
+    <template id="report_ref_commande_delivery_document_inherit" inherit_id="stock.report_delivery_document"><!-- Héritage du rapport PDF Bon de réception -->
+        <xpath expr="//table[@name='stock_move_table']/thead/tr/th[@name ='th_sm_product']" position="before">
+            <th> <strong>Référence commande</strong> </th>
+        </xpath>
+        <xpath expr="//tr[@t-foreach='lines']/td[1]" position="before">
+            <td>
+                <span t-field="move.ref_commande"/>
+            </td>
+        </xpath>
+ 
+        <xpath expr="//table[@name='stock_move_line_table']/thead/tr/th[@name='th_sml_product']" position="before">
+            <th>Référence commande</th>
+        </xpath>
+        <xpath expr="//tr[@t-foreach='package_move_lines']" position="after">
+                <td>
+                    <span t-field="move.ref_commande"/>
+                </td>
+        </xpath>
+    </template>
+
+    <template id="report_portal_purchase_order"  inherit_id="purchase.purchase_order_portal_content"><!-- Héritage du portail client achat-->
+        <xpath expr="//th[2]"  position="before"> 
+            <th class="text-start" name="th_ref_produit"><strong>Réference commande</strong></th>
+        </xpath>
+        <xpath expr="//td[@id='product_name']" position="before">
+            <td>
+                <span t-field="line.ref_commande"/>
+            </td>
+        </xpath>
+    </template>
+
+    <template id="stock_report_ref_commande_inherit_delivery_aggregated_move_lines" inherit_id="stock.stock_report_delivery_aggregated_move_lines">
+        <xpath expr="//tr[@t-foreach='aggregated_lines']/td[1]" position="before">
+            <td>
+                <span t-out="aggregated_lines[line]['ref_commande']"/>
+            </td>
+        </xpath>
+    </template>
+
+</odoo>
